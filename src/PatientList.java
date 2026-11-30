@@ -4,32 +4,33 @@ import java.util.Scanner;
 
 class PatientList {
     public class Iterator {
-        int iteratonIndex = 0;
+        int iterationIndex = 0;
+
         public Iterator(int iteratorIndex) {
-            iteratorIndex = iteratonIndex;
+            iterationIndex = iteratorIndex;
         }
 
         public Patient peek() {
-            if (iteratonIndex < patients.length) {
-                return patients[iteratonIndex];
+            if (iterationIndex < patients.length) {
+                return patients[iterationIndex];
             } else {
                 return null;
             }
         }
 
         public Patient next() {
-            if (iteratonIndex >= patients.length || patients[iteratonIndex] == null) {
+            if (iterationIndex >= patients.length || patients[iterationIndex] == null) {
                 return null;
             } else {
-                Patient p = patients[iteratonIndex];
-                iteratonIndex++;
+                Patient p = patients[iterationIndex];
+                iterationIndex++;
                 return p;
             }
         }
 
         public Patient append(Patient patient) {
-            if (iteratonIndex < patients.length) {
-                iteratonIndex++;
+            if (iterationIndex < patients.length) {
+                iterationIndex++;
                 add(patient);
             }
             return patient;
@@ -148,10 +149,7 @@ class PatientList {
         Stack<TreeNode> iterationStack = new Stack<TreeNode>(100);
         Stack<Patient> patientStack = new Stack<Patient>(MAX_PATIENTS);
         Object[] theStack = null;
-
-        public binarySearchTree(int value) {
-            root = new TreeNode(value);
-        }
+        PatientTree patientTree;
 
         TreeNode insert(T value) {
             TreeNode node = new TreeNode(value);

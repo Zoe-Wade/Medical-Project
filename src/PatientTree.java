@@ -1,14 +1,16 @@
 class PatientTree {
-    private class TreeNode {
+    public static class TreeNode {
         public Patient patient;
         public TreeNode left, right;
 
-        public TreeNode (Patient pat) {
+        public TreeNode(Patient pat) {
             patient = pat;
+            left = null;
+            right = null;
         }
     }
 
-    private TreeNode root;
+    public TreeNode root;
 
     public PatientTree() {
         root = null;
@@ -22,11 +24,11 @@ class PatientTree {
         }
         else {
             if (newNode.patient.getIdentity().isLessThan(root.patient.getIdentity())) {
-                add(root.left.patient);
+                root.left = addNode(root.left, newNode);
             }
             else {
                 if (root.patient.getIdentity().isLessThan(newNode.patient.getIdentity())) {
-                    add(root.right.patient);
+                    root.right = addNode(root.right, newNode);
                 }
             }
         }
@@ -35,21 +37,26 @@ class PatientTree {
 
     public TreeNode add(Patient pat) {
         root = addNode(root, new TreeNode(pat));
-        return root;
+        return null;
     }
 
-    public TreeNode delete (TreeNode root, PatientIdentity id) {
+    public TreeNode deleteNode(TreeNode root, PatientIdentity id) {
         TreeNode temp = root;
         TreeNode prev = null;
 
         if (temp != null && temp.patient.getIdentity() == id) {
             root = temp.right;
+            addNode(root, temp.left);
             return root;
         }
 
         while (temp != null && temp.patient.getIdentity() == id) {
-            prev = temp;
-            temp = temp.right;
+            if (temp.patient.getIdentity().isLessThan(root.patient.getIdentity())) {
+                root.left = deleteNode(root.left, id);
+            }
+            if (root.patient.getIdentity().isLessThan(temp.patient.getIdentity())) {
+                root.right = deleteNode(root.right, id);
+            }
         }
 
         if (temp == null) {
@@ -58,6 +65,11 @@ class PatientTree {
 
         prev.right = temp.right;
         return root;
+    }
+
+    public TreeNode delete(Patient pat){
+        root = deleteNode(root, pat.getIdentity());
+        return null;
     }
 
     public Patient find(TreeNode root, PatientIdentity id) {
@@ -70,11 +82,11 @@ class PatientTree {
             }
             else {
                 if (id.isLessThan(root.patient.getIdentity())) {
-                    return root.left.patient;
+                    return find(root, root.patient.getIdentity());
                 }
                 else {
-                    if (id.isLessThan(root.patient.getIdentity())) {
-                        return root.left.patient;
+                    if (root.patient.getIdentity().isLessThan(id)) {
+                        return find(root, id);
                     }
                 }
             }

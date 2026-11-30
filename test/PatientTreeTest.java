@@ -8,10 +8,10 @@ class PatientTreeTest {
 
     @Test
     void add() {
-//        Patient pat = null;
-//        PatientTree patientTree = new PatientTree();
-//        TreeNode node = null;
-//        assertTrue(patientTree.add(pat));
+        Patient pat = null;
+        PatientTree patientTree = new PatientTree();
+        TreeNode node = null;
+        assert
     }
 
     @Test

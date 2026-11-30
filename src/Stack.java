@@ -9,9 +9,9 @@ public class Stack<T> {
     @SuppressWarnings("unchecked")
     private int stackPointer;
     private Object[] theStack = null;
-    Stack<TreeNode> treeNodeStack = new Stack<TreeNode>(50);
-    Stack<TreeNode> iterationStack = new Stack<TreeNode>(100);
-    TreeNode left, right, parent, child;
+    Stack<PatientTree.TreeNode> treeNodeStack;
+    Stack<PatientTree.TreeNode> iterationStack;
+    PatientTree.TreeNode left, right, parent, child;
 
     public Stack(int stack_size) {
         theStack = new Object[stack_size];
@@ -49,23 +49,24 @@ public class Stack<T> {
         return stack;
     }
 
-    private void findLeftmost( TreeNode startingNode, Stack<TreeNode> stack ) {
-        TreeNode node = startingNode;
-        TreeNode leftNode = stack.left;
+    private void findLeftmost(PatientTree.TreeNode startingNode, Stack<PatientTree.TreeNode> stack) {
+        PatientTree.TreeNode node = startingNode;
         while (node != null) {
-//            push this node on the stack
+            // push this node on the stack
             stack.Push(node);
-//            proceed to left child node
-            node = leftNode;
+            // proceed to left child node
+            node = node.left;
         }
     }
 
-    private TreeNode Next() {
-        TreeNode returnNode = iterationStack.Pop();
-        if (returnNode.right != null) {
+    private PatientTree.TreeNode Next() {
+        if (iterationStack == null) {
+            iterationStack = new Stack<>(100);
+        }
+        PatientTree.TreeNode returnNode = iterationStack.Pop();
+        if (returnNode != null && returnNode.right != null) {
             findLeftmost(returnNode.right, iterationStack);
-            }
+        }
         return returnNode;
     }
-
 }

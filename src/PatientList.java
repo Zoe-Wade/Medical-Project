@@ -137,51 +137,6 @@ class PatientList {
         return null;
     }
 
-    public class binarySearchTree<T> {
-        T obj = null;
-        PatientIdentity id;
-        int stackPointer;
-        TreeNode left, right;
-        TreeNode root;
-        Patient pat;
-        final int MAX_PATIENTS = 1000;
-        Stack<TreeNode> treeNodeStack = new Stack<TreeNode>(50);
-        Stack<TreeNode> iterationStack = new Stack<TreeNode>(100);
-        Stack<Patient> patientStack = new Stack<Patient>(MAX_PATIENTS);
-        Object[] theStack = null;
-        PatientTree patientTree;
-
-        TreeNode insert(T value) {
-            TreeNode node = new TreeNode(value);
-            TreeNode nextNode = iterationStack.Pop();
-            while (node > node.Next()) {
-                if (nextNode.right != null && find(id).equals(pat)) {
-                    add(pat);
-                }
-            }
-            return nextNode;
-        }
-
-        private void findLeftmost( TreeNode startingNode, Stack<TreeNode> stack ) {
-            TreeNode node = startingNode;
-            TreeNode leftNode = stack.left;
-            while (node != null) {
-//            push this node on the stack
-                stack.Push(node);
-//            proceed to left child node
-                node = leftNode;
-            }
-        }
-
-        private TreeNode Next() {
-            TreeNode returnNode = iterationStack.Pop();
-            if (returnNode.right != null) {
-                findLeftmost(returnNode.right, iterationStack);
-            }
-            return returnNode;
-        }
-    }
-
     Patient linearSearch(PatientIdentity id) {
         Patient pat = null;
         Iterator iter = this.new Iterator();
@@ -228,6 +183,55 @@ class PatientList {
         } catch (FileNotFoundException e) {
             e.printStackTrace();
             return false;
+        }
+    }
+
+    private class PatientListTree {
+        TreeNode root;
+        private Stack<TreeNode> iterationStack = new Stack<>(100);
+
+        private PatientTree.TreeNode addNode(PatientTree.TreeNode root, PatientTree.TreeNode newNode) {
+            if (root == null) {
+                return newNode;
+            }
+            else {
+                if (newNode.patient.getIdentity().isLessThan(root.patient.getIdentity())) {
+                    root.left = addNode(root.left, newNode);
+                }
+                else {
+                    if (root.patient.getIdentity().isLessThan(newNode.patient.getIdentity())) {
+                        root.right = addNode(root.right, newNode);
+                    }
+                }
+            }
+            return root;
+        }
+
+        public PatientTree.TreeNode add(Patient pat) {
+            root = addNode(root, add(pat));
+            return null;
+        }
+
+        public Patient find(PatientTree.TreeNode root, PatientIdentity id) {
+            if (root == null) {
+                return null;
+            }
+            else {
+                if (id == root.patient.getIdentity()) {
+                    return root.patient;
+                }
+                else {
+                    if (id.isLessThan(root.patient.getIdentity())) {
+                        return find(root, root.patient.getIdentity());
+                    }
+                    else {
+                        if (root.patient.getIdentity().isLessThan(id)) {
+                            return find(root, id);
+                        }
+                    }
+                }
+            }
+            return root.patient;
         }
     }
 }

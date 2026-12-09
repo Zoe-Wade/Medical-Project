@@ -8,43 +8,43 @@ public class PrescriptionList {
 
         }
 
-        public Prescription peek() {
-            if (iteratonIndex < prescriptions.length) {
-                return prescriptions[iteratonIndex];
-            } else {
-                return null;
-            }
-        }
-
-        public Prescription next() {
-            PrescriptionList prescriptionList;
-            PatientList.Iterator iter;
-            if (iteratonIndex >= prescriptions.length || prescriptions[iteratonIndex] == null) {
-                head = next;
-                return head.data;
-            } else {
-                return prescriptions[iteratonIndex++];
-            }
-        }
-
-        protected Prescription append(Prescription prescription) {
-            if (iteratonIndex < prescriptions.length) {
-                iteratonIndex++;
-                add(prescription);
-            }
-            return prescription;
-        }
-
-        List mergesort(PatientList.Iterator list) {
-            while (iter1.peek() != null && iter2.peek() != null) {
-                if (iter1.peek().getDateOfIssue().before(iter2.peek().getDateOfIssue())) {
-                    this.append(iter1.next());
-                } else {
-                    this.append(iter2.next());
-                }
-            }
-            return null;
-        }
+//        public Prescription peek() {
+//            if (iteratonIndex < prescriptions.length) {
+//                return prescriptions[iteratonIndex];
+//            } else {
+//                return null;
+//            }
+//        }
+//
+//        public Prescription next() {
+//            PrescriptionList prescriptionList;
+//            PatientList.Iterator iter;
+//            if (iteratonIndex >= prescriptions.length || prescriptions[iteratonIndex] == null) {
+//                head = next;
+//                return head.data;
+//            } else {
+//                return prescriptions[iteratonIndex++];
+//            }
+//        }
+//
+//        protected Prescription append(Prescription prescription) {
+//            if (iteratonIndex < prescriptions.length) {
+//                iteratonIndex++;
+//                add(prescription);
+//            }
+//            return prescription;
+//        }
+//
+//        List mergesort(PatientList.Iterator list) {
+//            while (iter1.peek() != null && iter2.peek() != null) {
+//                if (iter1.peek().getDateOfIssue().before(iter2.peek().getDateOfIssue())) {
+//                    this.append(iter1.next());
+//                } else {
+//                    this.append(iter2.next());
+//                }
+//            }
+//            return null;
+//        }
     }
 
     PrescriptionList list1, list2;
@@ -125,4 +125,14 @@ public class PrescriptionList {
         return null;
     }
 
+    public PatientList contraindications() {
+        PatientList contraindicated_list = null;
+        Patient pat;
+        //for each prescription in patient's list
+        for (int i = 0; i++; contraindicated_list(pat)) {
+            //if prescription is currently valid
+            //look up list of contraindicated medicines
+            //add to contraindicated_list
+        }
+    }
 }

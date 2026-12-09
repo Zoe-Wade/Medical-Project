@@ -1,6 +1,3 @@
-import org.w3c.dom.Node;
-
-import javax.swing.tree.TreeNode;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -9,9 +6,7 @@ public class Stack<T> {
     @SuppressWarnings("unchecked")
     private int stackPointer;
     private Object[] theStack = null;
-    Stack<PatientTree.TreeNode> treeNodeStack;
-    Stack<PatientTree.TreeNode> iterationStack;
-    PatientTree.TreeNode left, right, parent, child;
+//    Stack<TreeNode> iterationStack = new Stack<TreeNode>(100);
 
     public Stack(int stack_size) {
         theStack = new Object[stack_size];
@@ -49,24 +44,6 @@ public class Stack<T> {
         return stack;
     }
 
-    private void findLeftmost(PatientTree.TreeNode startingNode, Stack<PatientTree.TreeNode> stack) {
-        PatientTree.TreeNode node = startingNode;
-        while (node != null) {
-            // push this node on the stack
-            stack.Push(node);
-            // proceed to left child node
-            node = node.left;
-        }
-    }
 
-    private PatientTree.TreeNode Next() {
-        if (iterationStack == null) {
-            iterationStack = new Stack<>(100);
-        }
-        PatientTree.TreeNode returnNode = iterationStack.Pop();
-        if (returnNode != null && returnNode.right != null) {
-            findLeftmost(returnNode.right, iterationStack);
-        }
-        return returnNode;
-    }
+
 }

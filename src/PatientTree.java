@@ -1,3 +1,5 @@
+import java.awt.*;
+
 class PatientTree {
     public static class TreeNode {
         public Patient patient;
@@ -7,6 +9,37 @@ class PatientTree {
             patient = pat;
             left = null;
             right = null;
+        }
+    }
+
+    public class Iterator {
+        PatientTree tree;
+        private Stack<TreeNode> nodeStack;
+        private PatientTree.Iterator iterator;
+
+        public Iterator() {
+            iterator = tree.new Iterator();
+            nodeStack = new Stack<TreeNode>(100);
+        }
+
+        public Patient next() {
+            return iterator.next();
+        }
+
+        private void findLeftmost (TreeNode startingNode, Stack<TreeNode> stack) {
+            TreeNode node = startingNode;
+            while (node != null) {
+                stack.Push(node);
+                node = node.left;
+            }
+        }
+
+        private TreeNode Next() {
+            TreeNode returnNode = nodeStack.Pop();
+            if (returnNode.right != null) {
+                findLeftmost(returnNode.right, nodeStack);
+            }
+            return returnNode;
         }
     }
 

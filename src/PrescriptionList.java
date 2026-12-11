@@ -176,3 +176,14 @@ public class PrescriptionList {
         }
     }
 }
+    public PatientList contraindications() {
+        PatientList contraindicated_list = null;
+        Patient pat;
+        //for each prescription in patient's list
+        for (int i = 0; i++; contraindicated_list(pat)) {
+            //if prescription is currently valid
+            //look up list of contraindicated medicines
+            //add to contraindicated_list
+        }
+    }
+}

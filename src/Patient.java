@@ -28,6 +28,10 @@ public class Patient {
         return identity;
     }
 
+    public PrescriptionList getPrescriptionList() {
+        return prescriptionList;
+    }
+
     public String toString() {
         return "identity: " + identity.toString() + "prescription(s): " + prescriptionList.toString();
     }
